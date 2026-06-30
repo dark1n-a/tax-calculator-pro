@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Tax Calculator</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans min-h-screen flex items-center justify-center p-6">
+
+    <div class="bg-slate-800 p-8 rounded-3xl shadow-2xl w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-8 border border-slate-700">
+        
+        <div>
+            <h1 class="text-3xl font-extrabold text-white mb-2">Налоговый калькулятор ИП</h1>
+            <p class="text-sm text-slate-400 mb-6">Режим: Упрощенная декларация (3% в РК)</p>
+
+            <div class="space-y-5 mb-6">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-300 mb-2">Доход за полугодие (тенге)</label>
+                    <input type="number" id="income" placeholder="Например, 2 500 000" 
+                        class="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-xl text-white focus:ring-2 focus:ring-blue-500 focus:outline-none transition">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-300 mb-2">Месяцев работы в периоде</label>
+                    <input type="number" id="months" value="6" min="1" max="6"
+                        class="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-xl text-white focus:ring-2 focus:ring-blue-500 focus:outline-none transition">
+                </div>
+            </div>
+
+            <button onclick="initCalculation()" 
+                class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-xl transition duration-200 cursor-pointer shadow-lg shadow-blue-600/30">
+                Рассчитать налоги и взносы
+            </button>
+        </div>
+
+        <div class="flex flex-col justify-between bg-slate-850 p-6 rounded-2xl border border-slate-700/50">
+            <div id="results-placeholder" class="flex flex-col items-center justify-center h-full text-slate-500 py-12">
+                <svg class="w-16 h-16 mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                </svg>
+                <p class="text-center font-medium">Введите данные и нажмите кнопку для построения аналитики</p>
+            </div>
+
+            <div id="results-content" class="hidden space-y-6">
+                <div class="h-56 flex items-center justify-center">
+                    <canvas id="taxChart"></canvas>
+                </div>
+
+                <div class="space-y-3 text-sm">
+                    <div class="flex justify-between border-b border-slate-700 pb-2">
+                        <span class="text-slate-400">Налог 3% (ИПН + Соцналог):</span>
+                        <span id="res-tax" class="font-bold text-white">0 ₸</span>
+                    </div>
+                    <div class="flex justify-between border-b border-slate-700 pb-2">
+                        <span class="text-slate-400">Обязательные пенсионные (ОПВ):</span>
+                        <span id="res-opv" class="font-bold text-white">0 ₸</span>
+                    </div>
+                    <div class="flex justify-between border-b border-slate-700 pb-2">
+                        <span class="text-slate-400">Социальные отчисления (СО):</span>
+                        <span id="res-so" class="font-bold text-white">0 ₸</span>
+                    </div>
+                    <div class="flex justify-between border-b border-slate-700 pb-2">
+                        <span class="text-slate-400">Мед. страхование (ВОСМС):</span>
+                        <span id="res-vosms" class="font-bold text-white">0 ₸</span>
+                    </div>
+                    <div class="flex justify-between pt-2 text-lg font-extrabold">
+                        <span class="text-emerald-400">Чистая прибыль:</span>
+                        <span id="res-profit" class="text-emerald-400">0 ₸</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="js/calculator.js"></script>
+    <script src="js/charts.js"></script>
+</body>
+</html>
